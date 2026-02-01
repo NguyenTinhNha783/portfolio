@@ -1,0 +1,387 @@
+    <!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Portfolio | Nguyễn Tịnh Nhã</title>
+    
+    <!-- Scripts & Fonts -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700" rel="stylesheet"/>
+    
+    <!-- Custom Assets -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="assets/js/main.js" defer></script>
+</head>
+<body class="font-display bg-background-dark text-slate-300 antialiased selection:bg-primary/30">
+
+    <!-- 1. CUSTOM CURSOR -->
+    <div class="cursor-visual" id="custom-cursor"></div>
+
+    <!-- 2. BACKGROUND SYSTEM -->
+    <div class="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+        <div class="absolute inset-0 bg-[#0a0a0c]"></div>
+        <div class="blob animate-blob bg-primary/20 -top-40 -left-40"></div>
+        <div class="blob animate-blob bg-accent/15 bottom-0 -right-40" style="animation-delay: -5s;"></div>
+        <div class="bg-grid-layer"></div>
+        <div id="bg-spotlight" class="absolute inset-0"></div>
+        <div class="bg-noise"></div>
+        <div class="vignette"></div>
+    </div>
+
+    <!-- 3. MOBILE MENU OVERLAY -->
+    <div id="mobile-menu" class="fixed inset-0 z-[100] bg-background-dark/95 backdrop-blur-2xl translate-x-full transition-transform duration-500 md:hidden">
+        <div class="flex flex-col h-full p-8 sm:p-12">
+            <div class="flex justify-between items-center mb-16">
+                <span class="text-xl font-black text-white tracking-tighter uppercase">NGUYỄN TỊNH NHÃ</span>
+                <button id="menu-close" class="size-12 flex items-center justify-center bg-slate-800 rounded-full text-white">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <nav class="flex flex-col gap-6 text-center">
+                <a class="mobile-link text-5xl font-black text-white hover:text-primary transition-colors" href="#home">HOME</a>
+                <a class="mobile-link text-5xl font-black text-white hover:text-primary transition-colors" href="#about">ABOUT</a>
+                <a class="mobile-link text-5xl font-black text-white hover:text-primary transition-colors" href="#skills">SKILLS</a>
+                <a class="mobile-link text-5xl font-black text-white hover:text-primary transition-colors" href="#projects">WORK</a>
+                <a class="mobile-link text-5xl font-black text-white hover:text-primary transition-colors" href="#contact">CONTACT</a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- 4. HEADER -->
+    <header class="fixed top-0 left-0 right-0 z-50 border-b border-slate-800/50 glass-nav">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3 group">
+                <div class="size-10 bg-gradient-to-br from-primary to-accent rounded-xl flex items-center justify-center text-white shadow-lg shadow-primary/20 group-hover:rotate-12 transition-transform duration-300 font-bold">NTN</div>
+                <span class="text-xl font-black tracking-tighter text-white">NGUYỄN TỊNH NHÃ</span>
+            </div>
+            <nav class="hidden md:flex items-center gap-12">
+                <a class="text-sm font-bold text-slate-400 hover:text-white transition-colors uppercase tracking-widest" href="#home">Trang chủ</a>
+                <a class="text-sm font-bold text-slate-400 hover:text-white transition-colors uppercase tracking-widest" href="#about">Giới thiệu</a>
+                <a class="text-sm font-bold text-slate-400 hover:text-white transition-colors uppercase tracking-widest" href="#skills">Kỹ năng</a>
+                <a class="text-sm font-bold text-slate-400 hover:text-white transition-colors uppercase tracking-widest" href="#projects">Dự án</a>
+                <a class="text-sm font-bold text-slate-400 hover:text-white transition-colors uppercase tracking-widest" href="#contact">Liên hệ</a>
+            </nav>
+            <div class="flex items-center md:hidden">
+                <button id="menu-toggle" class="text-white bg-slate-800/50 p-2 rounded-lg">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="relative z-10">
+        <!-- 5. HERO SECTION -->
+        <section class="min-h-screen flex items-center pt-28 pb-12 overflow-hidden" id="home">
+            <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="space-y-8 text-center lg:text-left reveal">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-800/50 border border-slate-700/50 text-primary text-[10px] sm:text-xs font-bold uppercase tracking-widest mx-auto lg:mx-0">
+                        <span class="relative flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+                        </span>
+                        Lập trình viên Fullstack (Intern)
+                    </div>
+                    <h1 class="text-6xl sm:text-7xl lg:text-8xl font-black leading-none tracking-tighter text-white">
+                        Nguyễn Tịnh <br class="hidden sm:block"/><span class="gradient-text">Nhã</span>
+                    </h1>
+                    <p class="text-lg sm:text-xl text-slate-400 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                        Sinh viên năm 4 Công nghệ thông tin - Đại học Nam Cần Thơ.
+                        Tập trung xây dựng các ứng dụng web hiệu quả, chú trọng vào logic xử lý hệ thống và trải nghiệm người dùng.
+                    </p>
+                </div>
+                <div class="hero-image-container reveal delay-200">
+                    <div class="relative w-full aspect-[4/5] rounded-[2.5rem] overflow-hidden border border-slate-800 shadow-2xl">
+                        <img alt="Nguyễn Tịnh Nhã" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700" src="assets/img/Avatar.jpg"/>
+                        <div class="absolute inset-0 bg-gradient-to-t from-background-dark/80 to-transparent"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. ABOUT SECTION -->
+        <section class="py-24 bg-slate-900/30" id="about">
+            <div class="max-w-7xl mx-auto px-6">
+                <!-- Tiêu đề & Mô tả căn giữa -->
+                <div class="text-center max-w-3xl mx-auto mb-20 reveal">
+                    <h2 class="text-sm font-bold text-primary uppercase tracking-[0.2em] mb-4">01. Profile</h2>
+                    <h3 class="text-4xl sm:text-5xl font-black text-white tracking-tighter mb-6">Học vấn & Hoạt động</h3>
+                    <p class="text-lg text-slate-400 leading-relaxed">Khám phá hành trình học tập tại giảng đường và những cộng đồng công nghệ nơi tôi trau dồi kỹ năng lập trình mỗi ngày.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+                    <!-- THẺ HỌC VẤN -->
+                    <div class="reveal">
+                        <div class="p-8 sm:p-10 bg-card-dark rounded-[2rem] border border-slate-800 h-full hover:border-primary/50 transition-colors group">
+                            <h4 class="text-white font-bold mb-8 flex items-center gap-3 text-xl">
+                                <span class="material-symbols-outlined text-primary group-hover:rotate-12 transition-transform">school</span> 
+                                Học vấn
+                            </h4>
+                            <div class="relative pl-6 border-l-2 border-primary/30 space-y-6">
+                                <div class="absolute -left-[9px] top-0 size-4 rounded-full bg-primary shadow-[0_0_15px_rgba(59,130,246,0.5)]"></div>
+                                <div>
+                                    <p class="text-primary font-bold tracking-wider mb-2">2022 - 2026</p>
+                                    <h5 class="text-2xl font-black text-white mb-1">Công nghệ thông tin</h5>
+                                    <p class="text-lg text-slate-300">Đại học Nam Cần Thơ</p>
+                                </div>
+                                <div class="space-y-2 pt-4 border-t border-slate-800/50">
+                                    <p class="text-slate-400">GPA: <span class="text-white font-bold">3,50 / 4.0</span></p>
+                                    <p class="text-slate-400 leading-relaxed">Điểm nổi bật: <span class="text-white">Lập trình Web, CSDL, OOP, Android.</span></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- THẺ HOẠT ĐỘNG -->
+                    <div class="reveal delay-200">
+                        <div class="p-8 sm:p-10 bg-card-dark rounded-[2rem] border border-slate-800 h-full hover:border-accent/50 transition-colors group">
+                            <h4 class="text-white font-bold mb-8 flex items-center gap-3 text-xl">
+                                <span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">groups</span> 
+                                Hoạt động
+                            </h4>
+                            <div class="space-y-8">
+                                <div class="flex gap-4">
+                                    <span class="material-symbols-outlined text-primary mt-1">check_circle</span>
+                                    <div>
+                                        <p class="text-slate-400 leading-relaxed">Tham gia trao đổi kiến thức, code chung với bạn bè, cộng đồng (VNOI, VietNamWorks IT).</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-4">
+                                    <span class="material-symbols-outlined text-primary mt-1">check_circle</span>
+                                    <div>
+                                        <h5 class="text-white font-bold text-lg">Cộng đồng Online</h5>
+                                        <p class="text-slate-400 leading-relaxed">Active member tại <span class="text-slate-200 font-medium">Code MeLy</span> và <span class="text-slate-200 font-medium">DevOps Vietnam</span>.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. SKILLS SECTION -->
+        <section class="py-24" id="skills">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="text-center max-w-2xl mx-auto mb-20 reveal">
+                    <h2 class="text-sm font-bold text-primary uppercase tracking-[0.2em] mb-4">02. Kỹ năng</h2>
+                    <h3 class="text-4xl font-bold text-white tracking-tight">Công nghệ sử dụng </br> Mức độ chuyên môn</h3>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-16">
+                    <div class="space-y-8 reveal">
+                        <h4 class="text-xl font-bold text-white mb-10 flex items-center gap-2"><span class="material-symbols-outlined text-primary">code</span> Kỹ thuật</h4>
+                        <!-- Skill bars -->
+                        <div class="space-y-6">
+                            <!-- HTML/CSS -->
+                            <div class="space-y-2 group">
+                                <div class="flex justify-between items-center text-sm font-bold">
+                                    <div class="flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-primary text-xl">html</span>
+                                        <span class="text-slate-300">HTML/CSS</span>
+                                    </div>
+                                    <span class="text-primary">80%</span>
+                                </div>
+                                <div class="h-1.5 w-full bg-slate-800 rounded-full overflow-hidden">
+                                    <div class="h-full bg-primary transition-all duration-1000 group-hover:bg-accent" style="width: 80%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Java -->
+                            <div class="space-y-2 group">
+                                <div class="flex justify-between items-center text-sm font-bold">
+                                    <div class="flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-primary text-xl">coffee</span>
+                                        <span class="text-slate-300">Java</span>
+                                    </div>
+                                    <span class="text-primary">85%</span>
+                                </div>
+                                <div class="h-1.5 w-full bg-slate-800 rounded-full overflow-hidden">
+                                    <div class="h-full bg-primary transition-all duration-1000 group-hover:bg-accent" style="width: 85%"></div>
+                                </div>
+                            </div>
+
+                            <!-- C# -->
+                            <div class="space-y-2 group">
+                                <div class="flex justify-between items-center text-sm font-bold">
+                                    <div class="flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-primary text-xl">terminal</span>
+                                        <span class="text-slate-300">C#</span>
+                                    </div>
+                                    <span class="text-primary">70%</span>
+                                </div>
+                                <div class="h-1.5 w-full bg-slate-800 rounded-full overflow-hidden">
+                                    <div class="h-full bg-primary transition-all duration-1000 group-hover:bg-accent" style="width: 70%"></div>
+                                </div>
+                            </div>
+
+                            <!-- SQL Server -->
+                            <div class="space-y-2 group">
+                                <div class="flex justify-between items-center text-sm font-bold">
+                                    <div class="flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-primary text-xl">database</span>
+                                        <span class="text-slate-300">SQL Server</span>
+                                    </div>
+                                    <span class="text-primary">85%</span>
+                                </div>
+                                <div class="h-1.5 w-full bg-slate-800 rounded-full overflow-hidden">
+                                    <div class="h-full bg-primary transition-all duration-1000 group-hover:bg-accent" style="width: 85%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Git/GitHub -->
+                            <div class="space-y-2 group">
+                                <div class="flex justify-between items-center text-sm font-bold">
+                                    <div class="flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-primary text-xl">hub</span>
+                                        <span class="text-slate-300">Git/GitHub</span>
+                                    </div>
+                                    <span class="text-primary">80%</span>
+                                </div>
+                                <div class="h-1.5 w-full bg-slate-800 rounded-full overflow-hidden">
+                                    <div class="h-full bg-primary transition-all duration-1000 group-hover:bg-accent" style="width: 80%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Python -->
+                            <div class="space-y-2 group">
+                                <div class="flex justify-between items-center text-sm font-bold">
+                                    <div class="flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-primary text-xl">code_blocks</span>
+                                        <span class="text-slate-300">Python</span>
+                                    </div>
+                                    <span class="text-primary">80%</span>
+                                </div>
+                                <div class="h-1.5 w-full bg-slate-800 rounded-full overflow-hidden">
+                                    <div class="h-full bg-primary transition-all duration-1000 group-hover:bg-accent" style="width: 80%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 reveal delay-200">
+                        <!-- Thẻ 1: Front-end -->
+                        <div class="p-6 bg-card-dark rounded-2xl border border-slate-800 text-center space-y-3 hover:border-primary transition-all group hover:-translate-y-1">
+                            <span class="material-symbols-outlined text-3xl text-slate-500 group-hover:text-primary transition-colors">code</span>
+                            <p class="text-sm font-bold text-slate-300">Web Front-end</p>
+                        </div>
+
+                        <!-- Thẻ 2: Back-end -->
+                        <div class="p-6 bg-card-dark rounded-2xl border border-slate-800 text-center space-y-3 hover:border-primary transition-all group hover:-translate-y-1">
+                            <span class="material-symbols-outlined text-3xl text-slate-500 group-hover:text-primary transition-colors">dns</span>
+                            <p class="text-sm font-bold text-slate-300">Back-end Dev</p>
+                        </div>
+
+                        <!-- Thẻ 3: Cơ sở dữ liệu -->
+                        <div class="p-6 bg-card-dark rounded-2xl border border-slate-800 text-center space-y-3 hover:border-primary transition-all group hover:-translate-y-1">
+                            <span class="material-symbols-outlined text-3xl text-slate-500 group-hover:text-primary transition-colors">storage</span>
+                            <p class="text-sm font-bold text-slate-300">Database (SQL)</p>
+                        </div>
+
+                        <!-- Thẻ 4: Hệ thống / API -->
+                        <div class="p-6 bg-card-dark rounded-2xl border border-slate-800 text-center space-y-3 hover:border-primary transition-all group hover:-translate-y-1">
+                            <span class="material-symbols-outlined text-3xl text-slate-500 group-hover:text-primary transition-colors">api</span>
+                            <p class="text-sm font-bold text-slate-300">API & Logic</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. PROJECTS SECTION -->
+        <section class="py-24 bg-slate-900/30" id="projects">
+            <div class="max-w-7xl mx-auto px-6">
+                <!-- Tiêu đề & Mô tả căn giữa -->
+                <div class="text-center max-w-3xl mx-auto mb-20 reveal">
+                    <h2 class="text-sm font-bold text-primary uppercase tracking-[0.2em] mb-4">03. Dự án</h2>
+                    <h3 class="text-4xl sm:text-5xl font-black text-white tracking-tighter mb-6">Sản phẩm thực tế</h3>
+                    <p class="text-lg text-slate-400 leading-relaxed">Những dự án tiêu biểu tôi đã tham gia phát triển, từ hệ thống quản lý kho bãi đến nền tảng thương mại điện tử hiện đại.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                    <!-- Dự án 1 -->
+                    <div class="group project-card reveal">
+                        <div class="relative aspect-video rounded-3xl overflow-hidden bg-slate-800 border border-slate-800">
+                            <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=800" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Warehouse Management">
+                        </div>
+                        <div class="mt-8 space-y-2">
+                            <p class="text-xs font-bold text-primary uppercase tracking-widest">C# / SQL Server</p>
+                            <h4 class="text-2xl font-bold text-white group-hover:text-primary transition-colors">Hệ thống Quản lý kho hàng</h4>
+                            <p class="text-slate-400 text-sm leading-relaxed">Tối ưu quy trình nhập xuất tồn và quản lý vị trí hàng hóa thông minh.</p>
+                        </div>
+                    </div>
+                    <!-- Dự án 2 -->
+                    <div class="group project-card reveal delay-100">
+                        <div class="relative aspect-video rounded-3xl overflow-hidden bg-slate-800 border border-slate-800">
+                            <img src="assets/img/logo.jpg" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="E-commerce">
+                        </div>
+                        <div class="mt-8 space-y-2">
+                            <p class="text-xs font-bold text-primary uppercase tracking-widest">Wordpress / eCommerce</p>
+                            <h4 class="text-2xl font-bold text-white group-hover:text-primary transition-colors">Hẻm Fast Food E-commerce</h4>
+                            <p class="text-slate-400 text-sm leading-relaxed">Nền tảng bán hàng trực tuyến tích hợp giỏ hàng và thanh toán tiện lợi.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. CONTACT SECTION -->
+        <section class="py-24 relative" id="contact">
+            <div class="max-w-7xl mx-auto px-6 relative z-10">
+                <!-- Tiêu đề & Mô tả căn giữa -->
+                <div class="text-center max-w-3xl mx-auto mb-20 reveal">
+                    <h2 class="text-sm font-bold text-primary uppercase tracking-[0.2em] mb-4">04. Liên hệ</h2>
+                    <h3 class="text-4xl sm:text-5xl font-black text-white tracking-tighter mb-6">Kết nối với tôi</h3>
+                    <p class="text-lg text-slate-400 leading-relaxed">Mọi ý tưởng hợp tác hoặc thắc mắc về kỹ thuật, bạn có thể liên hệ trực tiếp với tôi qua các kênh dưới đây.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Email Card -->
+                    <div class="reveal delay-100 p-8 bg-card-dark border border-slate-800 rounded-[2.5rem] flex flex-col items-center text-center gap-6 group hover:border-primary/50 transition-all hover:-translate-y-2">
+                        <div class="size-16 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all">
+                            <span class="material-symbols-outlined text-3xl">mail</span>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">Email</p>
+                            <a href="mailto:nguyentinhnha783@gmail.com" class="text-lg font-medium text-white hover:text-primary transition-colors">nguyentinhnha783@gmail.com</a>
+                        </div>
+                    </div>
+                    <!-- Phone Card -->
+                    <div class="reveal delay-200 p-8 bg-card-dark border border-slate-800 rounded-[2.5rem] flex flex-col items-center text-center gap-6 group hover:border-primary/50 transition-all hover:-translate-y-2">
+                        <div class="size-16 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all">
+                            <span class="material-symbols-outlined text-3xl">call</span>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">Số điện thoại</p>
+                            <a href="tel:0915472030" class="text-xl font-medium text-white hover:text-primary transition-colors">0915472030</a>
+                        </div>
+                    </div>
+                    <!-- Location Card -->
+                    <div class="reveal delay-300 p-8 bg-card-dark border border-slate-800 rounded-[2.5rem] flex flex-col items-center text-center gap-6 group hover:border-primary/50 transition-all hover:-translate-y-2">
+                        <div class="size-16 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all">
+                            <span class="material-symbols-outlined text-3xl">location_on</span>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">Địa chỉ hiện tại</p>
+                            <p class="text-base font-medium text-white leading-relaxed">Bình Thuỷ, Cần Thơ <br> Hoà Thành, Cà Mau</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 10. FOOTER -->
+    <footer class="py-12 border-t border-slate-900 bg-background-dark relative z-10">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="flex items-center gap-3 font-black text-white">
+                <div class="size-8 bg-primary rounded-lg flex items-center justify-center text-white">NTN</div>
+                NGUYỄN TỊNH NHÃ
+            </div>
+            <p class="text-slate-500 text-sm font-medium">© 2026 Nguyễn Tịnh Nhã.</p>
+            <div class="flex gap-8">
+                <a href="#home" class="text-sm font-bold text-slate-400 hover:text-white transition-colors uppercase tracking-tighter">Trang chủ</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
